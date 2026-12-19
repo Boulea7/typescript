@@ -265,6 +265,10 @@ export default function typescriptProvider({negotiateProtocol}) {
 			const testFileExtension = new RegExp(String.raw`\.(${extensions.map(extension => escapeStringRegexp(extension)).join('|')})$`, 'v');
 			const resolveFile = reference => {
 				const rewritten = rewritePath(reference, rewritePaths);
+				if (reference.endsWith('.cjs') || reference.endsWith('.mjs')) {
+					return rewritten;
+				}
+
 				if (reference.endsWith('.cts')) {
 					return rewritten.replace(/\.cts$/v, '.cjs');
 				}

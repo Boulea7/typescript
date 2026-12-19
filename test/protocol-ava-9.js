@@ -18,14 +18,14 @@ test('worker() resolves compiled files using the most specific source path', wit
 	].map(async rewritePaths => {
 		const state = await provider.main({
 			config: {
-				extensions: ['ts', 'tsx', 'mts', 'cts', 'js'],
+				extensions: ['ts', 'tsx', 'mts', 'cts', 'js', 'cjs', 'mjs'],
 				rewritePaths,
 				compile: false,
 			},
 		}).compile();
 		const worker = provider.worker({state});
 
-		for (const [extension, compiledExtension] of [['ts', 'js'], ['tsx', 'js'], ['mts', 'mjs'], ['cts', 'cjs'], ['js', 'js']]) {
+		for (const [extension, compiledExtension] of [['ts', 'js'], ['tsx', 'js'], ['mts', 'mjs'], ['cts', 'cjs'], ['js', 'js'], ['cjs', 'cjs'], ['mjs', 'mjs']]) {
 			const reference = path.join(projectDirectory, `src/nested/test.${extension}`);
 			t.true(worker.canLoad(reference));
 			t.is(worker.resolveFile(reference), path.join(projectDirectory, `other/test.${compiledExtension}`));
